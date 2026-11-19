@@ -156,7 +156,7 @@ are in the public repos below.
 
 Charglt is a realistic telco charging workload: users with balances, sessions reserving and reporting usage, and
 credit top-ups. I wrote it originally for Volt Active Data, and as a side project have since implemented it on
-SingleStore, Redis, MongoDB, PostgreSQL, Databricks Lakebase, Oracle and Aerospike. Note that none of these have been
+SingleStore, Redis, MongoDB, PostgreSQL, Databricks Lakebase, Oracle and Aerospike. Note that only Volt has been
 tested at scale, as each one would run up an AWS bill to properly test.
 
 * [voltdb-charglt](https://github.com/srmadscience/voltdb-charglt) Charging Demo: A non-trivial telco focused Volt Active Data example. The original, and where the benchmark is documented.
