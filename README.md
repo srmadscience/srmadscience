@@ -25,7 +25,7 @@ I have many years of experience working with data and was working with ‘Big Da
 
 # Interesting repositories
 
-Over time I've accumulated around 100 repos. The more interesting public ones are below.
+Over time I've accumulated well over 100 repos. The more interesting public ones are below.
 
 ## MCP DB Wizard / OrindaBuild
 
@@ -34,7 +34,7 @@ The product now known as "MCP Db Wizard" was launched as "OrindaBuild" in 2003.
 When I moved back to Ireland from America I wrote and sold a product called "OrindaBuild", subsequently renamed "JDBCWizard".
 I wrote it over the course of a
 year after moving back from the US to Ireland. It was a 100% proprietary product delivered via a Windows Installer. 
-While it saw a reasonable degree of commerical success, it didn't take off and I moved on to other things. 
+While it saw a reasonable degree of commercial success, it didn't take off and I moved on to other things. 
 It looks at stored procedure definitions in an Oracle database, and writes all the Java code needed to run them. This 
 isn't benign or simple, as Oracle's JDBC implementation allows you to pass multiple different kinds of complex objects
 back and forth, but the resulting API is a nightmare. Which is why I automated it. While I sold the product to some well 
@@ -45,17 +45,20 @@ known businesses, I eventually moved on to other things.
 * LLMs have resulted in the cost of writing software plummeting
 * MCP means that LLMs now need to interact with legacy Oracle databases.
 
-It turns out the the OrindaBuild code base is really, really good at this, and has already solved problems that are
+It turns out the OrindaBuild code base is really, really good at this, and has already solved problems that are
 really hard to solve with an LLM coding assistant.
 
 [MCP DB Wizard](https://mcpdbwizard.com/) is available as an [open source docker image](https://github.com/srmadscience/mcpdbwizard-open/releases), with enterprise features such as auditing, logging and metrics being
-chargable.
+chargeable.
 
-The open source code base is 
-[mcpdbwizard-open](https://github.com/srmadscience/mcpdbwizard-open)
+It started with Oracle, and now also supports PostgreSQL and MariaDB.
 
-The Demo is
-[mcpdbwizard-demo](https://github.com/srmadscience/mcpdbwizard-demo)
+* [mcpdbwizard-open](https://github.com/srmadscience/mcpdbwizard-open) Open source code base: an Oracle MCP server with no run-sql tool, just generated tools for the PL/SQL, tables and tested SQL you choose
+* [mcpdbwizard-demo](https://github.com/srmadscience/mcpdbwizard-demo) A demo Oracle schema for MCP DB Wizard
+* [mcpdbwizard-postgres](https://github.com/srmadscience/mcpdbwizard-postgres) MCP DB Wizard for PostgreSQL: Docker image and release notes
+* [mcpdbwizard-demo-postgres](https://github.com/srmadscience/mcpdbwizard-demo-postgres) A demo PostgreSQL schema
+* [mcpdbwizard-mariadb](https://github.com/srmadscience/mcpdbwizard-mariadb) MCP DB Wizard for MariaDB: Docker image and release notes
+* [mcpdbwizard-demo-mariadb](https://github.com/srmadscience/mcpdbwizard-demo-mariadb) A demo MariaDB schema
 
 Below are some JDBCWizard related examples.
 
@@ -72,11 +75,10 @@ involves writing large quantities of Volt centric code.
 This is publicly available code that's used for demos and frequently benchmarks.
 
 * [voltdb-charglt](https://github.com/srmadscience/voltdb-charglt) Charging Demo: A non-trivial telco focused Volt Active Data example
-* [voltdb-xdcrchargingdemo](https://github.com/srmadscience/voltdb-xdcrchargingdemo) Version of charging demo that has changes needed to work in an XDCR universe.
-* [voltdb-tatpbenchmark](https://github.com/srmadscience/voltdb-tatpbenchmark) An VoltDB implementation of "Telecom Application Transaction Processing" benchmark
+* [voltdb-tatpbenchmark](https://github.com/srmadscience/voltdb-tatpbenchmark) A VoltDB implementation of "Telecom Application Transaction Processing" benchmark
 * [volt-tpcc-sandbox](https://github.com/srmadscience/volt-tpcc-sandbox) TPCC implementation.
 * [voltdb-subway](https://github.com/srmadscience/voltdb-subway) Sandbox based on real Transport For London data set
-* [voltdb-javacache-sandbox](https://github.com/srmadscience/voltdb-javacache-sandbox) A sandbox application for a VoltDB JSR107 implemtation.
+* [voltdb-javacache-sandbox](https://github.com/srmadscience/voltdb-javacache-sandbox) A sandbox application for a VoltDB JSR107 implementation.
 * [voltdb-simbox-with-rules](https://github.com/srmadscience/voltdb-simbox-with-rules) Simbox demo with DML driven rule engine
 * [voltdb-simbox](https://github.com/srmadscience/voltdb-simbox) Simbox detection sandbox
 * [voltdb-policysandbox](https://github.com/srmadscience/voltdb-policysandbox) A Sandbox Policy Implementation for VoltDB
@@ -103,7 +105,6 @@ This is publicly available code that's used for demos and frequently benchmarks.
 * [volt-simple-kafka](https://github.com/srmadscience/volt-simple-kafka) A simple Kafka demo for Volt Active Data
 * [volt-vlmc2](https://github.com/srmadscience/volt-vlmc2) Example code for tracking interbank exposure. 
 * [volt-vlmc](https://github.com/srmadscience/volt-vlmc) Example code for tracking interbank exposure.
-* [voltdb-deleteallrows](https://github.com/srmadscience/voltdb-deleteallrows)Example of how to delete all rows
 * [volt-secure-tokens](https://github.com/srmadscience/volt-secure-tokens) Simple demo to show how volt can be used to provide secure tokens
 * [voltdb-clite](https://github.com/srmadscience/voltdb-clite) A simplistic sandbox charging demo.
 * [binarydiff](https://github.com/srmadscience/binarydiff) This repository contains FastAndRuthlessDiffImpl, which is used to reduce network bandwidth when working with byte[] objects that are being changed slightly by a client before being sent back to a server.
@@ -153,16 +154,30 @@ are in the public repos below.
 
 ## Telco Charging Demo and Benchmark
 
-As a side project I have implemented the charging benchmark for REDIS, SingleStore, MongoDB, Postgres, Oracle and Aerospike. Note that none of 
-these have been tested at scale, as each one would run up an AWS bill to properly test.
+Charglt is a realistic telco charging workload: users with balances, sessions reserving and reporting usage, and
+credit top-ups. I wrote it originally for Volt Active Data, and as a side project have since implemented it on
+SingleStore, Redis, MongoDB, PostgreSQL, Databricks Lakebase, Oracle and Aerospike. Note that none of these have been
+tested at scale, as each one would run up an AWS bill to properly test.
 
-* [voltdb-charglt](https://github.com/srmadscience/voltdb-charglt) Charging Demo: A non-trivial telco focused Volt Active Data example
-* [s2-charglt](https://github.com/srmadscience/s2-charglt) SingleStore implemention of charglt
-* [redis-charglt](https://github.com/srmadscience/redis-charglt) REDIS implementation of ChargLT
-* [mongodb-charglt](https://github.com/srmadscience/mongodb-charglt) Mongo implementation of Charglt
-* [postgres-charglt](https://github.com/srmadscience/postgres-charglt) Postgres implementation of Charglt
-* [oracle-charglt](https://github.com/srmadscience/oracle-charglt) Oracle implementation of Charglt
+* [voltdb-charglt](https://github.com/srmadscience/voltdb-charglt) Charging Demo: A non-trivial telco focused Volt Active Data example. The original, and where the benchmark is documented.
 * [aerospike-charglt](https://github.com/srmadscience/aerospike-charglt) Aerospike implementation of Charglt
+* [lakebase-charglt](https://github.com/srmadscience/lakebase-charglt) Databricks Lakebase implementation of Charglt, with transactions exported to Delta and credits applied back from Databricks
+* [mongodb-charglt](https://github.com/srmadscience/mongodb-charglt) MongoDB implementation of Charglt
+* [oracle-charglt](https://github.com/srmadscience/oracle-charglt) Oracle implementation of Charglt
+* [postgres-charglt](https://github.com/srmadscience/postgres-charglt) PostgreSQL implementation of Charglt
+* [redis-charglt](https://github.com/srmadscience/redis-charglt) Redis implementation of Charglt
+* [s2-charglt](https://github.com/srmadscience/s2-charglt) SingleStore implementation of Charglt
+
+## FAA Flight Data Demos
+
+A Grafana application built on ten years of publicly available FAA flight and weather data (about 68 million flights
+and 42 million weather reports). It was written for ClickHouse and then ported, with the same data, tables and
+dashboards, to the other analytic databases below. Each port documents what had to change and why.
+
+* [clickhouse-faadata-demo](https://github.com/srmadscience/clickhouse-faadata-demo) The original ClickHouse / Grafana version
+* [bigquery-faadata-demo](https://github.com/srmadscience/bigquery-faadata-demo) Google BigQuery port
+* [databricks-faadata-demo](https://github.com/srmadscience/databricks-faadata-demo) Databricks port, which runs on the Free Edition
+* [snowflake-faadata-demo](https://github.com/srmadscience/snowflake-faadata-demo) Snowflake port (complete, but not yet run against a live Snowflake account)
 
 ## Home IOT
 
@@ -170,14 +185,18 @@ I got fed up with the lack of a countdown timer on my Bosch dishwasher, so I [im
 
 * [bosch-dishwasher-control](https://github.com/srmadscience/bosch-dishwasher-control) An example of reading MQTT data from a bosch dishwasher and updating an ePaper sign.
 * [hcpy-hacked](https://github.com/srmadscience/hcpy-hacked) - A not very good tweak of HCPY. First up against the wall when the refactoring comes...
+* [tapo-smart-plugs-to-postgres](https://github.com/srmadscience/tapo-smart-plugs-to-postgres) - Loads readings from Tapo smart plugs into Kafka and then Postgres
 
 ## CrateDB
 
 * [CrateDB Explore](https://github.com/crate/cratedb-explore) - A repo supporting [CrateDB's scenarios](https://cratedb.com/) for web site users who want to try the product.
+* [crate-germanweather-javaexample](https://github.com/srmadscience/crate-germanweather-javaexample) - A Java example for CrateDB's German weather data set
+* [generic-cratedb-mcp](https://github.com/srmadscience/generic-cratedb-mcp) - A simple example of using an MCP server to interact with CrateDB
 * [Linksys Velop Watcher](https://github.com/srmadscience/linksys-velop-watcher) - An application to extract as much data as possible out of my misbehaving Linksys Velop mesh network.
 
 ## Other
 
 * [filewrangling-utils](https://github.com/srmadscience/filewrangling-utils) Utility classes for fixing flat files
+* [claude-weather](https://github.com/srmadscience/claude-weather) Downloads weather radar for Dublin every 15 minutes
 
 
