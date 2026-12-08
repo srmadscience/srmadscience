@@ -156,13 +156,14 @@ are in the public repos below.
 
 Charglt is a realistic telco charging workload: users with balances, sessions reserving and reporting usage, and
 credit top-ups. I wrote it originally for Volt Active Data, and as a side project have since implemented it on
-SingleStore, Redis, MongoDB, PostgreSQL, Databricks Lakebase, Oracle and Aerospike. Note that only Volt has been
+SingleStore, Redis, MongoDB, PostgreSQL, Databricks Lakebase, Oracle, Aerospike and MySQL. Note that only Volt has been
 tested at scale, as each one would run up an AWS bill to properly test.
 
 * [voltdb-charglt](https://github.com/srmadscience/voltdb-charglt) Charging Demo: A non-trivial telco focused Volt Active Data example. The original, and where the benchmark is documented.
 * [aerospike-charglt](https://github.com/srmadscience/aerospike-charglt) Aerospike implementation of Charglt
 * [lakebase-charglt](https://github.com/srmadscience/lakebase-charglt) Databricks Lakebase implementation of Charglt, with transactions exported to Delta and credits applied back from Databricks
 * [mongodb-charglt](https://github.com/srmadscience/mongodb-charglt) MongoDB implementation of Charglt
+* [mysql-charglt](https://github.com/srmadscience/mysql-charglt) MySQL implementation of Charglt
 * [oracle-charglt](https://github.com/srmadscience/oracle-charglt) Oracle implementation of Charglt
 * [postgres-charglt](https://github.com/srmadscience/postgres-charglt) PostgreSQL implementation of Charglt
 * [redis-charglt](https://github.com/srmadscience/redis-charglt) Redis implementation of Charglt
